@@ -30,6 +30,7 @@ were not modified by this export.
 - `config/bottle_grab_rule_wrap_hybrid_v1.policy.json` — frozen thresholds and view policy.
 - `test/bottle_grab_rule_wrap_hybrid_v1.test.mjs` — focused regression tests.
 - `examples/evaluate.mjs` — minimal integration example.
+- `INTEGRATION_STATUS.md` — explicit ready-to-integrate versus ready-to-run boundary.
 - `CHECKSUMS.sha256` — export integrity anchors.
 
 ## Integration seam
