@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "physioai.bottle_grab.rule_wrap_hybrid_contract.v1",
+  "title": "Bottle Grab Rule-Wrap Hybrid V1",
+  "description": "Frozen development Baseline #4: conservative finger-rule wrapper around frozen Calibration 3; preserves the parent shoulder cue.",
+  "type": "object",
+  "required": ["schema", "version", "parentVersion", "claimBoundary", "fingerPolicy", "viewProfiles"],
+  "properties": {
+    "schema": {"const": "physioai.bottle_grab.rule_wrap_hybrid_contract.v1"},
+    "version": {"const": "1.9.0-dev-calibration-3-rule-wrap-hybrid-1"},
+    "parentVersion": {"const": "1.9.0-dev-calibration-3"},
+    "claimBoundary": {
+      "type": "object",
+      "required": ["runtimeAuthorized", "browserAuthorized", "appAuthorized", "physicalContactTruth", "labelsUsedByEngine"],
+      "properties": {
+        "runtimeAuthorized": {"const": false},
+        "browserAuthorized": {"const": false},
+        "appAuthorized": {"const": false},
+        "physicalContactTruth": {"const": false},
+        "labelsUsedByEngine": {"const": false}
+      },
+      "additionalProperties": true
+    },
+    "fingerPolicy": {
+      "type": "object",
+      "required": ["minimumVisibleAssessableFingers", "minimumIndependentSignalFamilies", "minimumSignalScore", "minimumPersistence"],
+      "properties": {
+        "minimumVisibleAssessableFingers": {"const": 3},
+        "minimumIndependentSignalFamilies": {"const": 2},
+        "minimumSignalScore": {"const": 0.75},
+        "minimumPersistence": {"const": 0.65}
+      },
+      "additionalProperties": false
+    },
+    "viewProfiles": {
+      "type": "object",
+      "required": ["side_anatomical_left", "front_anatomical_left"],
+      "additionalProperties": {"type": "object"}
+    }
+  },
+  "additionalProperties": false
+}
